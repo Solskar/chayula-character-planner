@@ -31,7 +31,7 @@ function search(g,opts={}){
  const mode=opts.mode||'confirmed',budget=opts.budget??113,maxResults=opts.maxResults??20;
  if(!Number.isInteger(budget)||budget<1||budget>500||!Number.isInteger(maxResults)||maxResults<1||maxResults>200)throw Error('Invalid search limits');
  const {nodes,adj}=makeGraph(g,mode),allocated=new Set((opts.allocated||[]).map(String)),root=opts.root;
- if(!Array.isArray(opts.allocated)||!nodes.has(root))throw Error('A valid start marker is required');
+ if(!Array.isArray(opts.allocated||[])||!nodes.has(root))throw Error('A valid start marker is required');
  // Only the root-connected part of the current allocation can seed a path.
  const connected=new Set([root]),queue=[root];
  for(let i=0;i<queue.length;i++)for(const e of adj.get(queue[i]))if(allocated.has(e.to)&&!connected.has(e.to)){connected.add(e.to);queue.push(e.to)}
