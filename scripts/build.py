@@ -8,7 +8,8 @@ ref=json.JSONDecoder().raw_decode(base[base.index(anchor)+len(anchor):])[0]['ref
 assert len(ref)==114 and len(set(ref))==114
 panel=(ROOT/'src/atlas-panel.html').read_text(encoding='utf-8')
 js=(ROOT/'src/atlas-audit.js').read_text(encoding='utf-8')
-assert '</script' not in js.lower()
+paths=(ROOT/'src/graph-pathfinder.js').read_text(encoding='utf-8')
+assert '</script' not in (js+paths).lower()
 output=ROOT/'Chayula_Character_Planner_V11.0.html'
-output.write_text(base+'\n'+panel+'\n<script>window.CHAYULA_V92_REFERENCE='+json.dumps(ref)+';\n'+js+'\n</script>\n',encoding='utf-8')
+output.write_text(base+'\n'+panel+'\n<script>window.CHAYULA_V92_REFERENCE='+json.dumps(ref)+';\n'+paths+'\n'+js+'\n</script>\n',encoding='utf-8')
 print(output.name,hashlib.sha256(output.read_bytes()).hexdigest())
