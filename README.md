@@ -1,9 +1,13 @@
 # Chayula Character Planner V11.0
 
-Personal experimental PoE2 build planner. Keep this repository private; the original planner includes third-party game data and artwork. No rights to redistribute those assets are implied.
+**[▶ Open the interactive Chayula Character Planner](https://solskar.github.io/chayula-character-planner/)**
+
+Runs directly in your browser, without installation.
+
+Experimental, unofficial PoE2 build planner. The planner includes third-party game data and artwork. All third-party rights remain with their respective owners; no additional redistribution rights are implied.
 
 ## Run
-Open `Chayula_Character_Planner_V11.0.html` locally in a modern browser. In the PoE2 Community Atlas, export **Developer graph**, then open **Atlas communautaire · audit V11** in this planner and select the JSON. The audit checks the reference 113-point V9.2 build or the currently allocated tree. It does not inject projected stats, modify allocations or establish that a path is valid in 1.0. Export the audit as JSON if needed.
+Use the [online planner](https://solskar.github.io/chayula-character-planner/) or open `Chayula_Character_Planner_V11.0.html` locally in a modern browser. In the PoE2 Community Atlas, export **Developer graph**, then open **Atlas communautaire · audit V11** in this planner and select the JSON. The audit checks the reference 113-point V9.2 build or the currently allocated tree. It does not inject projected stats, modify allocations or establish that a path is valid in 1.0. Export the audit as JSON if needed.
 
 ## Build
 `python3 scripts/build.py` regenerates the standalone HTML from the preserved V10.7 reference and the two V11 module sources. Python standard library only.
