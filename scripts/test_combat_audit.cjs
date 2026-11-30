@@ -1,0 +1,11 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {inspect}=require('../src/combat-audit.js');
+const q={seconds:10,targetUptime:100},G={div:100,lines:[]};
+const base=()=>({dps:100,damage:{Cyclone:800,Herald:200},actualAPS:2,decayPerSec:20,leech:30,manaMin:10,divMin:5,divRegen:25,starved:0,rotationMissed:0,spent:200,actualRegen:25,actualLav:5,actualUht:10,archUptime:50,ancUptime:20,cycloneUptime:100,flaskUptime:60,overflowUptime:10,availableTime:10,death:null});
+test('consistent surviving scenario',()=>{let r=inspect(base(),q,G);assert.equal(r.combatAdmissible,true);assert.equal(r.metrics.effectiveCombinedManaRecovery,40)});
+test('death excludes projected DPS',()=>{let r=inspect({...base(),death:3},q,G);assert.equal(r.metrics.admissibleDps,null);assert.equal(r.metrics.projectedDps,100)});
+test('starved or missed rotation excluded',()=>{for(const x of [{starved:1},{rotationMissed:1}])assert.equal(inspect({...base(),...x},q,G).combatAdmissible,false)});
+test('damage totals and resource conservation',()=>{let r=inspect({...base(),dps:99,spent:351},q,G);assert.ok(r.failures.includes('damage_ledger_mismatch'));assert.ok(r.failures.includes('divinity_resource_violation'))});
+test('target absent cannot score damage',()=>{let r=inspect(base(),{...q,targetUptime:0},G);assert.ok(r.failures.includes('damage_without_target'));assert.equal(r.combatAdmissible,false)});
+test('invalid finite metrics excluded',()=>{assert.equal(inspect({...base(),leech:NaN},q,G).combatAdmissible,false)});
