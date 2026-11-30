@@ -3098,4 +3098,68 @@ window.ChayulaAtlas11={validate,audit};document.title='Chayula Character Planner
 const nav=E('button','Atlas communautaire · audit V11');nav.id='atlas11nav';nav.onclick=$('atlas11open').onclick;document.querySelector('.ui-nav')?.prepend(nav);
 })();
 
+/* Independent audit layer: does not replace legacy simulation formulas. */
+((root,factory)=>{const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ChayulaCombatAudit=api})(typeof globalThis==='object'?globalThis:this,()=>{
+'use strict';
+const EPS=1e-6;
+function inspect(summary,q,G){
+ const failures=[],warnings=[],metrics={};
+ function check(ok,code){if(!ok)failures.push(code)}
+ const s=summary||{};
+ check(Number.isFinite(q.seconds)&&q.seconds>0,'invalid_duration');
+ for(const k of ['dps','actualAPS','decayPerSec','leech','manaMin','divMin','divRegen','starved','rotationMissed','spent','actualRegen','actualLav','actualUht'])check(Number.isFinite(s[k])&&s[k]>=-EPS,'invalid_'+k);
+ const channels=Object.values(s.damage||{});
+ check(channels.length>0&&channels.every(v=>Number.isFinite(v)&&v>=-EPS),'invalid_damage_channels');
+ const sum=channels.reduce((a,b)=>a+b,0);
+ check(Math.abs(sum-s.dps*q.seconds)<=Math.max(EPS,Math.abs(sum)*1e-9),'damage_ledger_mismatch');
+ for(const k of ['archUptime','ancUptime','cycloneUptime','flaskUptime','overflowUptime'])check(Number.isFinite(s[k])&&s[k]>=-EPS&&s[k]<=100+EPS,'invalid_'+k);
+ check(Number.isFinite(s.availableTime)&&s.availableTime>=-EPS&&s.availableTime<=q.seconds+EPS,'invalid_available_time');
+ check(s.starved<=s.availableTime+EPS,'starvation_exceeds_target_time');
+ check(s.cycloneUptime*q.seconds/100<=s.availableTime+EPS,'channel_exceeds_target_time');
+ check(s.divMin<=G.div+EPS,'divinity_above_capacity');
+ check(s.spent<=G.div+s.divRegen*q.seconds+EPS,'divinity_resource_violation');
+ if(q.targetUptime===0){check(Math.abs(sum)<=EPS,'damage_without_target');check(Math.abs(s.actualAPS)<=EPS,'hits_without_target')}
+ const survived=s.death===null;
+ check(survived||Number.isFinite(s.death)&&s.death>=0&&s.death<=q.seconds,'invalid_death');
+ if(!survived)warnings.push('death_dps_not_admissible');
+ if(s.starved>EPS)warnings.push('channel_starvation');
+ if(s.rotationMissed>0)warnings.push('rotation_missed');
+ if(q.targetUptime===0)warnings.push('no_target');
+ if(G.lines?.some(t=>/during (?:Effect of any Mana Flask|any Flask Effect)/i.test(t)))warnings.push('conditional_flask_stats_assumed_active');
+ warnings.push('actualRegen_combines_regen_leech_and_breach','preview_mechanics_unverified');
+ metrics.projectedDps=s.dps;
+ metrics.admissibleDps=failures.length===0&&survived&&s.starved<=EPS&&s.rotationMissed===0&&q.targetUptime>0?s.dps:null;
+ metrics.effectiveCombinedManaRecovery=s.actualRegen+s.actualLav+s.actualUht;
+ metrics.divinityNetBudget=G.div+s.divRegen*q.seconds-s.spent;
+ return {failures,warnings,metrics,survived,combatAdmissible:metrics.admissibleDps!==null};
+}
+return {inspect};
+});
+
+/* Read-only scenario audit using the current legacy combat simulator. */
+(()=>{
+'use strict';
+const E=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+const panel=E('section');panel.id='combatAudit11';panel.hidden=true;Object.assign(panel.style,{position:'fixed',inset:'0',zIndex:'10002',background:'#171b26',color:'#e8e8f2',overflow:'auto',padding:'24px'});
+const title=E('h1','Audit combat · V11.1');const close=E('button','Fermer');close.onclick=()=>panel.hidden=true;
+const intro=E('p','Contrôles de cohérence et scénarios de stress. Les résultats restent des projections ; aucun changement au build ni aux formules historiques.');
+const run=E('button','Auditer le personnage courant');const out=E('div');panel.append(title,close,intro,run,out);document.body.append(panel);
+const labels={death_dps_not_admissible:'Mort : DPS exclu du score',channel_starvation:'Canalisation interrompue',rotation_missed:'Rotation manquée',no_target:'Pas de cible',conditional_flask_stats_assumed_active:'Bonus de flacon supposés actifs',actualRegen_combines_regen_leech_and_breach:'Récupération normale agrégée (régénération, leech et Breach)',preview_mechanics_unverified:'Mécaniques 1.0 non vérifiées'};
+const fmt=n=>n==null?'—':Number.isFinite(n)?n.toFixed(1):'Invalide';
+function scenarioAudit(){
+ const G=calculate(true),q=prepare87({...C5},G);
+ if(!G)throw Error('Personnage non chargé');
+ const cases=[['Actuel',{}],['Sans cible',{targetUptime:0}],['Cible intermittente',{targetUptime:50}],['Sans dégâts entrants',{incoming:0}],['Pression extrême',{incoming:50000}]];
+ return cases.map(([name,overrides])=>{
+ const config={...q,...overrides};const ctx=makeContext84(settings84());
+ const sim=simulate5({...config,otherCost:0,rotation84:ctx.events.filter(e=>e[0]<config.seconds)},G,'boss');
+ const report=ChayulaCombatAudit.inspect(sim.summary,config,G);
+ return {name,...report,death:sim.summary.death,starved:sim.summary.starved,missed:sim.summary.rotationMissed};
+ });
+}
+run.onclick=()=>{out.replaceChildren();try{const rows=scenarioAudit();const table=E('table');table.style.width='100%';const h=E('tr');for(const x of ['Scénario','DPS projeté','DPS admissible (combat seul)','Mort (s)','Interruption (s)','Rotation manquée','Récupération utile/s','Contrôles'])h.append(E('th',x));table.append(h);for(const r of rows){const tr=E('tr');for(const x of [r.name,fmt(r.metrics.projectedDps),fmt(r.metrics.admissibleDps),fmt(r.death),fmt(r.starved),r.missed,fmt(r.metrics.effectiveCombinedManaRecovery),r.failures.length?r.failures.join(', '):'OK'])tr.append(E('td',x));table.append(tr)}out.append(table);out.append(E('p','DPS admissible signifie seulement : contrôles numériques, survie, cible présente et rotation non interrompue. Attributs, équipement, résistances et topologie doivent encore être validés séparément.'));const ul=E('ul');for(const w of new Set(rows.flatMap(r=>r.warnings)))ul.append(E('li',labels[w]||w));out.append(ul);}catch(e){out.append(E('p','Audit impossible : '+e.message));}};
+const nav=E('button','Audit combat · V11.1');nav.id='combatAudit11nav';nav.onclick=()=>{panel.hidden=false;run.click()};document.querySelector('.ui-nav')?.prepend(nav);
+window.runCombatAudit11=scenarioAudit;
+})();
+
 </script>
