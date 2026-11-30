@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: node --check src/atlas-audit.js
+      - run: node --check src/graph-pathfinder.js
+      - run: node --test scripts/test_graph_pathfinder.cjs
       - run: python3 scripts/build.py
       - name: Browser regression tests
         run: |
