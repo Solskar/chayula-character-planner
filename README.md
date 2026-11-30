@@ -13,5 +13,9 @@ Open `Chayula_Character_Planner_V11.0.html` locally in a modern browser. In the 
 ## Baseline and tests
 The reference V10.7 file and its original results JSON are preserved unchanged. The V11.0 browser smoke test passed, and both historical and filtered V10.7 simulation outputs exactly matched the recorded reference results (four cases per mode). These are regression checks, not independent validation of combat mechanics. The original source contains many successive calculation overrides; full formula review is pending. The published Atlas snapshot has no confirmed edges, so a valid 1.0 allocation is not established by this version.
 
+## Experimental route search
+
+In the Atlas audit panel, enter a visually checked starting marker, choose a total point budget and a topology policy, and optionally enter a target marker. With no target, the search ranks accessible jewel sockets by additional points and then by unconfirmed links. Confirmed-only is the default. Historical projections and uncertain observations are opt-in. The starting marker is assumed free, existing disconnected allocations are reported, and reported total costs are conditional estimates, not complete build feasibility proofs. The search never modifies the allocation or feeds unrevealed stats into DPS. Run `node --test scripts/test_graph_pathfinder.cjs` for synthetic route tests.
+
 ## Next
 Integrate graph evidence into a separate optimizer, distinguish confirmed versus projected topology and stats, then independently verify combat mechanics and compare feasible builds. Do not silently substitute historical node modifiers for unrevealed 1.0 values.
