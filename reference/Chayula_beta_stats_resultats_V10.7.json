@@ -1,0 +1,489 @@
+{
+  "historical": {
+    "mode": "historical",
+    "extra": false,
+    "results": [
+      {
+        "name": "V9.2 recalculée",
+        "m": {
+          "mana": 1483.9590000000003,
+          "life": 1588.23,
+          "eva": 20120.600666399998,
+          "hit": 3071.1890000000003,
+          "aps": 14.514025168499986,
+          "decay": 145.14025168500203,
+          "dps": 66656.02414754253,
+          "leech": 296.4565124015667,
+          "regen": 144.86094,
+          "need": 144.75377930084468,
+          "arch": 86.33333333333319,
+          "attrs": [
+            95,
+            123,
+            214
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              76
+            ],
+            [
+              "Froid",
+              76
+            ],
+            [
+              "Foudre",
+              76.4
+            ],
+            [
+              "Chaos",
+              124.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": []
+        },
+        "sockets": 3
+      },
+      {
+        "name": "2 sockets",
+        "sockets": 2,
+        "counts": {
+          "hypothèse historique": 74,
+          "forme seule": 32,
+          "transit": 3,
+          "icône + forme": 2,
+          "socket": 2
+        },
+        "unverified": 85,
+        "novel": 2,
+        "m": {
+          "mana": 1392.9390000000003,
+          "life": 1588.23,
+          "eva": 20120.600666399998,
+          "hit": 2980.1690000000003,
+          "aps": 12.75556918350024,
+          "decay": 127.55569183499996,
+          "dps": 54830.997251545865,
+          "leech": 276.4426672530332,
+          "regen": 144.86094,
+          "need": 134.8150193008447,
+          "arch": 86.33333333333319,
+          "attrs": [
+            95,
+            123,
+            173
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              76
+            ],
+            [
+              "Froid",
+              76
+            ],
+            [
+              "Foudre",
+              76.4
+            ],
+            [
+              "Chaos",
+              124.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": []
+        }
+      },
+      {
+        "name": "3 sockets",
+        "sockets": 3,
+        "counts": {
+          "hypothèse historique": 73,
+          "forme seule": 31,
+          "icône + forme": 3,
+          "transit": 3,
+          "socket": 3
+        },
+        "unverified": 85,
+        "novel": 3,
+        "m": {
+          "mana": 1426.2390000000003,
+          "life": 1588.23,
+          "eva": 16094.734350239998,
+          "hit": 3013.469,
+          "aps": 12.75556918350024,
+          "decay": 127.55569183499996,
+          "dps": 56619.13360025798,
+          "leech": 282.55632537866467,
+          "regen": 110.29762799999997,
+          "need": 134.8150193008447,
+          "arch": 86.33333333333319,
+          "attrs": [
+            95,
+            123,
+            188
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              76
+            ],
+            [
+              "Froid",
+              71
+            ],
+            [
+              "Foudre",
+              71.4
+            ],
+            [
+              "Chaos",
+              124.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": [
+            "Froid −4.0",
+            "Foudre −3.6",
+            "Divinity/s −24.5",
+            "Rotation interrompue",
+            "Évasion <20 000"
+          ]
+        }
+      },
+      {
+        "name": "4 sockets",
+        "sockets": 4,
+        "counts": {
+          "forme seule": 32,
+          "hypothèse historique": 70,
+          "icône + forme": 4,
+          "transit": 3,
+          "socket": 4
+        },
+        "unverified": 83,
+        "novel": 4,
+        "m": {
+          "mana": 1448.4390000000003,
+          "life": 1588.23,
+          "eva": 15044.508354719997,
+          "hit": 3035.6690000000003,
+          "aps": 11.605809500999893,
+          "decay": 116.05809500999955,
+          "dps": 48135.07362855745,
+          "leech": 279.7866064406025,
+          "regen": 98.098812,
+          "need": 128.31659930084467,
+          "arch": 82.00000000000009,
+          "attrs": [
+            95,
+            123,
+            198
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              76
+            ],
+            [
+              "Froid",
+              71
+            ],
+            [
+              "Foudre",
+              71.4
+            ],
+            [
+              "Chaos",
+              124.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": [
+            "Froid −4.0",
+            "Foudre −3.6",
+            "Divinity/s −30.2",
+            "Rotation interrompue",
+            "Évasion <20 000"
+          ]
+        }
+      }
+    ]
+  },
+  "filtered": {
+    "mode": "filtered",
+    "extra": false,
+    "results": [
+      {
+        "name": "V9.2 recalculée",
+        "m": {
+          "mana": 1483.9590000000003,
+          "life": 1588.23,
+          "eva": 20120.600666399998,
+          "hit": 3071.1890000000003,
+          "aps": 14.514025168499986,
+          "decay": 145.14025168500203,
+          "dps": 66656.02414754253,
+          "leech": 296.4565124015667,
+          "regen": 144.86094,
+          "need": 144.75377930084468,
+          "arch": 86.33333333333319,
+          "attrs": [
+            95,
+            123,
+            214
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              76
+            ],
+            [
+              "Froid",
+              76
+            ],
+            [
+              "Foudre",
+              76.4
+            ],
+            [
+              "Chaos",
+              124.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": []
+        },
+        "sockets": 3
+      },
+      {
+        "name": "2 sockets",
+        "sockets": 2,
+        "counts": {
+          "hypothèse historique": 74,
+          "forme seule": 32,
+          "transit": 3,
+          "icône + forme": 2,
+          "socket": 2
+        },
+        "unverified": 85,
+        "novel": 2,
+        "m": {
+          "mana": 1115.439,
+          "life": 1525.23,
+          "eva": 12267.17203088,
+          "hit": 2639.669,
+          "aps": 10.997113198500081,
+          "decay": 109.97113198500149,
+          "dps": 27867.330090550437,
+          "leech": 99.35857076705237,
+          "regen": 80.64014399999999,
+          "need": 124.87625930084468,
+          "arch": 81.77777777777789,
+          "attrs": [
+            65,
+            53,
+            48
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              71
+            ],
+            [
+              "Froid",
+              71
+            ],
+            [
+              "Foudre",
+              71.4
+            ],
+            [
+              "Chaos",
+              94.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": [
+            "STR −27",
+            "DEX −68",
+            "INT −89",
+            "Feu −4.0",
+            "Froid −4.0",
+            "Foudre −3.6",
+            "Divinity/s −44.2",
+            "Rotation interrompue",
+            "Leech estimé sous seuil",
+            "Évasion <20 000"
+          ]
+        }
+      },
+      {
+        "name": "3 sockets",
+        "sockets": 3,
+        "counts": {
+          "hypothèse historique": 73,
+          "forme seule": 31,
+          "icône + forme": 3,
+          "transit": 3,
+          "socket": 3
+        },
+        "unverified": 85,
+        "novel": 3,
+        "m": {
+          "mana": 1115.439,
+          "life": 1525.23,
+          "eva": 10171.712039839998,
+          "hit": 2639.669,
+          "aps": 10.997113198500081,
+          "decay": 109.97113198500149,
+          "dps": 30575.09831914023,
+          "leech": 105.70093934566654,
+          "regen": 68.98132799999999,
+          "need": 124.87625930084468,
+          "arch": 81.77777777777789,
+          "attrs": [
+            65,
+            53,
+            48
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              71
+            ],
+            [
+              "Froid",
+              71
+            ],
+            [
+              "Foudre",
+              71.4
+            ],
+            [
+              "Chaos",
+              94.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": [
+            "STR −27",
+            "DEX −68",
+            "INT −89",
+            "Feu −4.0",
+            "Froid −4.0",
+            "Foudre −3.6",
+            "Divinity/s −55.9",
+            "Rotation interrompue",
+            "Leech estimé sous seuil",
+            "Évasion <20 000"
+          ]
+        }
+      },
+      {
+        "name": "4 sockets",
+        "sockets": 4,
+        "counts": {
+          "forme seule": 32,
+          "hypothèse historique": 70,
+          "icône + forme": 4,
+          "transit": 3,
+          "socket": 4
+        },
+        "unverified": 83,
+        "novel": 4,
+        "m": {
+          "mana": 1115.439,
+          "life": 1525.23,
+          "eva": 9647.847042079999,
+          "hit": 2639.669,
+          "aps": 10.861847353500023,
+          "decay": 108.61847353499992,
+          "dps": 26858.51521601146,
+          "leech": 104.39255466932727,
+          "regen": 63.15191999999999,
+          "need": 124.11173930084469,
+          "arch": 81.77777777777789,
+          "attrs": [
+            65,
+            53,
+            48
+          ],
+          "req": [
+            92,
+            121,
+            137
+          ],
+          "res": [
+            [
+              "Feu",
+              71
+            ],
+            [
+              "Froid",
+              71
+            ],
+            [
+              "Foudre",
+              71.4
+            ],
+            [
+              "Chaos",
+              94.8
+            ]
+          ],
+          "spirit": 49.599999999999994,
+          "deficits": [
+            "STR −27",
+            "DEX −68",
+            "INT −89",
+            "Feu −4.0",
+            "Froid −4.0",
+            "Foudre −3.6",
+            "Divinity/s −61.0",
+            "Rotation interrompue",
+            "Leech estimé sous seuil",
+            "Évasion <20 000"
+          ]
+        }
+      }
+    ]
+  }
+}
