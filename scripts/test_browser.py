@@ -34,4 +34,12 @@ with sync_playwright() as p:
         actual=page.evaluate('(mode)=>window.computeBeta107(mode,false)',mode)
         assert actual==expected[mode], f'Regression: {mode}'
     print('All eight reference simulation cases match.')
+    page.locator('#combatAudit11nav').click()
+    assert 'Sans cible' in page.locator('#combatAudit11').inner_text()
+    audit=page.evaluate('window.runCombatAudit11()')
+    assert len(audit)==5
+    assert audit[1]['metrics']['projectedDps']==0
+    assert audit[1]['metrics']['admissibleDps'] is None
+    assert page.evaluate('JSON.stringify([...S])')==before
+    assert not errors,errors
     browser.close()
