@@ -2980,9 +2980,84 @@ $('open107').onclick=()=>{$('p107').hidden=false;audit107()};$('close107').oncli
 <style>
 #atlas11{position:fixed;inset:0;z-index:15000;background:#141a24;color:#e8ecf5;overflow:auto;padding:24px}#atlas11[hidden]{display:none}#atlas11 .a11wrap{max-width:1250px;margin:auto}#atlas11 .a11bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:15px 0}#atlas11 .a11cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}#atlas11 section{background:#202a38;border:1px solid #3c4c62;border-radius:8px;padding:12px}#atlas11 table{width:100%;border-collapse:collapse;font-size:13px}#atlas11 td,#atlas11 th{text-align:left;padding:8px;border-bottom:1px solid #344355;overflow-wrap:anywhere}#atlas11 th{background:#202a38}#atlas11 p{line-height:1.55}#atlas11 .a11muted{color:#a7b4c5}#atlas11 button:disabled{opacity:.5}#atlas11 select,#atlas11 button{font:inherit;padding:8px;color:#e8ecf5;background:#253142;border:1px solid #485b75;border-radius:6px}#atlas11 a{color:#a7d8ff}
 </style>
-<button id="atlas11open" hidden>Audit Atlas</button><section id="atlas11" hidden><div class="a11wrap"><div class="a11bar"><h1 style="flex:1;margin:0">Chayula V11 · Audit de l’arbre 1.0</h1><button id="atlas11close">Fermer</button></div><p>Importe un <b>Developer graph</b> exporté depuis l’Atlas. Le module compare les skill hashes et les liaisons historiques de ton build aux observations de la communauté.</p><p class="a11muted">Aucune statistique projetée n’est injectée dans le moteur. Une identité visuelle n’est pas une preuve de valeurs inchangées. Les résultats restent une vérification de couverture, pas une validation du build 1.0.</p><div class="a11bar"><input type="file" id="atlas11file" accept=".json,application/json"><a href="https://solskar.github.io/poe2-community-tree-atlas/" target="_blank" rel="noopener noreferrer">Ouvrir l’Atlas ↗</a></div><div class="a11bar"><label>Build <select id="atlas11scope"><option value="reference">V9.2 · référence 113 points</option><option value="active">Allocation active</option></select></label><label>Afficher <select id="atlas11filter"><option value="all">Tous les relevés</option><option value="review">À vérifier / documenter</option></select></label><button id="atlas11refresh">Actualiser</button><button id="atlas11export" disabled>Exporter l’audit JSON</button></div><p id="atlas11status" role="status">Aucun graphe importé.</p><div id="atlas11out"></div></div></section>
+<button id="atlas11open" hidden>Audit Atlas</button><section id="atlas11" hidden><div class="a11wrap"><div class="a11bar"><h1 style="flex:1;margin:0">Chayula V11 · Audit de l’arbre 1.0</h1><button id="atlas11close">Fermer</button></div><p>Importe un <b>Developer graph</b> exporté depuis l’Atlas. Le module compare les skill hashes et les liaisons historiques de ton build aux observations de la communauté.</p><p class="a11muted">Aucune statistique projetée n’est injectée dans le moteur. Une identité visuelle n’est pas une preuve de valeurs inchangées. Les résultats restent une vérification de couverture, pas une validation du build 1.0.</p><div class="a11bar"><input type="file" id="atlas11file" accept=".json,application/json"><a href="https://solskar.github.io/poe2-community-tree-atlas/" target="_blank" rel="noopener noreferrer">Ouvrir l’Atlas ↗</a></div><div class="a11bar"><label>Build <select id="atlas11scope"><option value="reference">V9.2 · référence 113 points</option><option value="active">Allocation active</option></select></label><label>Afficher <select id="atlas11filter"><option value="all">Tous les relevés</option><option value="review">À vérifier / documenter</option></select></label><button id="atlas11refresh">Actualiser</button><button id="atlas11export" disabled>Exporter l’audit JSON</button></div><p id="atlas11status" role="status">Aucun graphe importé.</p><section id="path11" hidden><h2>Optimiseur de parcours · expérimental</h2><p class="a11muted">Choisis un repère de départ vérifié visuellement (supposé gratuit pour cette recherche ; vérifie le véritable départ de classe). Les chemins proposés sont conditionnels au graphe, pas des allocations validées. Aucun calcul de DPS ou changement de build.</p><div class="a11bar"><label>Départ Atlas <input id="path11root" placeholder="B-P-… / J…"></label><label>Budget total <input type="number" id="path11budget" min="1" max="500" value="113"></label><label>Topologie <select id="path11mode"><option value="confirmed">Connexions confirmées</option><option value="projected">+ projections historiques</option><option value="exploratory">+ observations incertaines</option></select></label><label>Cible <input id="path11target" placeholder="Vide = tous les joyaux"></label><button id="path11run">Chercher des chemins</button></div><p id="path11status" role="status"></p><div id="path11out"></div></section><div id="atlas11out"></div></div></section>
 
 <script>window.CHAYULA_V92_REFERENCE=["44683", "52980", "10364", "44343", "42857", "55276", "13411", "48198", "5702", "29361", "15975", "24647", "17366", "62984", "56045", "43691", "21336", "11604", "62841", "46146", "49220", "17088", "15829", "14725", "42750", "61834", "34233", "50635", "9050", "51741", "16705", "32545", "25971", "57821", "64927", "42379", "26034", "31765", "8045", "4552", "45631", "42805", "59538", "722", "41886", "51871", "50817", "3630", "47976", "15775", "35095", "61355", "14446", "23046", "15343", "30808", "19359", "29306", "61403", "58022", "36290", "58692", "60239", "14267", "52245", "17668", "21984", "26762", "5186", "21227", "26556", "49356", "32763", "3251", "35380", "6800", "52971", "59657", "48773", "10131", "40313", "44373", "32438", "46857", "44776", "42226", "50755", "44669", "56844", "55149", "32399", "1841", "14539", "39567", "39280", "40929", "40166", "9405", "38728", "50816", "32951", "43633", "59720", "51707", "3209", "2334", "58397", "24070", "19338", "35696", "11504", "30839", "35671", "38676"];
+/* Evidence-aware route search, separate from character simulation. */
+((root,factory)=>{const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ChayulaPaths=api})(typeof globalThis==='object'?globalThis:this,()=>{
+'use strict';
+const key=(a,b)=>JSON.stringify([a,b].sort());
+const replacement=new Set(['replaced_by_socket','old_socket_repurposed','replaced_by_node']);
+function makeGraph(g,mode='confirmed'){
+ if(!['confirmed','projected','exploratory'].includes(mode))throw Error('Unknown evidence policy');
+ if(!g||g.schema!=='poe2-preview-graph-v1'||!Array.isArray(g.nodes)||!Array.isArray(g.edges)||!Array.isArray(g.projectedEdges))throw Error('Invalid Atlas graph');
+ const blocked=new Set();
+ for(const c of g.unresolvedNodeConflicts||[])for(const r of [c.incoming,c.local])if(r)for(const id of [r.beta,r.old])if(id)blocked.add(id);
+ const nodes=new Map();
+ for(const n of g.nodes){if(!n||typeof n.id!=='string'||nodes.has(n.id))throw Error('Invalid or duplicate node');nodes.set(n.id,n)}
+ for(const [id,n] of nodes)if(n.kind==='decorative'||blocked.has(id)||blocked.has(n.oldId))nodes.delete(id);
+ const adj=new Map([...nodes.keys()].map(id=>[id,[]])),records=new Map(),disputed=new Set();
+ for(const c of g.unresolvedEdgeConflicts||[]){for(const e of [c.incoming,c.local])if(e?.a&&e?.b)disputed.add(key(e.a,e.b))}
+ for(const e of g.edges){const k=key(e.a,e.b);if(!records.has(k))records.set(k,[]);records.get(k).push(e)}
+ function add(e,evidence){if(e.a===e.b||!nodes.has(e.a)||!nodes.has(e.b))return;adj.get(e.a).push({to:e.b,evidence});adj.get(e.b).push({to:e.a,evidence})}
+ for(const [k,es] of records){
+  if(disputed.has(k)||es.some(e=>e.conflictPending||e.status==='absent')||new Set(es.map(e=>e.status)).size!==1)continue;
+  const e=es[0],status=e.status,mutual=g.adjacencyConfirmed?.[e.a]?.includes(e.b)&&g.adjacencyConfirmed?.[e.b]?.includes(e.a);
+  if(status==='confirmed'&&mutual)add(e,'confirmed');
+  else if(mode==='exploratory'&&['probable','uncertain'].includes(status))add(e,status);
+ }
+ if(mode!=='confirmed'){
+  const seen=new Set();
+  for(const e of g.projectedEdges){const k=key(e.a,e.b);if(seen.has(k)||records.has(k)||disputed.has(k))continue;seen.add(k);add(e,'projected')}
+ }
+ return {nodes,adj};
+}
+function search(g,opts={}){
+ const mode=opts.mode||'confirmed',budget=opts.budget??113,maxResults=opts.maxResults??20;
+ if(!Number.isInteger(budget)||budget<1||budget>500||!Number.isInteger(maxResults)||maxResults<1||maxResults>200)throw Error('Invalid search limits');
+ const {nodes,adj}=makeGraph(g,mode),allocated=new Set((opts.allocated||[]).map(String)),root=opts.root;
+ if(!Array.isArray(opts.allocated||[])||!nodes.has(root))throw Error('A valid start marker is required');
+ // Only the root-connected part of the current allocation can seed a path.
+ const connected=new Set([root]),queue=[root];
+ for(let i=0;i<queue.length;i++)for(const e of adj.get(queue[i]))if(allocated.has(e.to)&&!connected.has(e.to)){connected.add(e.to);queue.push(e.to)}
+ const disconnected=[...allocated].filter(id=>!connected.has(id));
+ const cost=new Map(),prev=new Map(),frontier=new Set(connected);
+ for(const id of connected)cost.set(id,[0,0,0]);
+ const less=(a,b)=>a[0]<b[0]||(a[0]===b[0]&&(a[1]<b[1]||(a[1]===b[1]&&a[2]<b[2])));
+ const penalty={confirmed:0,projected:1,probable:2,uncertain:3};
+ while(frontier.size){
+  let a=null;for(const id of frontier)if(a===null||less(cost.get(id),cost.get(a)))a=id;
+  frontier.delete(a);const c=cost.get(a);
+  for(const e of adj.get(a)){
+   if(connected.has(e.to))continue;
+   const candidate=[c[0]+(allocated.has(e.to)?0:1),c[1]+(e.evidence==='confirmed'?0:1),c[2]+penalty[e.evidence]];
+   if(candidate[0]>budget||!less(candidate,cost.get(e.to)||[Infinity,Infinity,Infinity]))continue;
+   cost.set(e.to,candidate);prev.set(e.to,{from:a,evidence:e.evidence});frontier.add(e.to);
+  }
+ }
+ const targets=opts.targets?new Set(opts.targets):new Set([...nodes].filter(([,n])=>n.kind==='jewel').map(([id])=>id));
+ const results=[];
+ for(const id of targets){if(!cost.has(id)||connected.has(id)||!nodes.has(id))continue;
+  const path=[id],edges=[];let p=id;
+  while(prev.has(p)){const e=prev.get(p);edges.push({a:e.from,b:p,evidence:e.evidence});p=e.from;path.push(p)}
+  path.reverse();edges.reverse();
+  const c=cost.get(id),n=nodes.get(id),basePoints=opts.basePoints??[...allocated].filter(x=>x!==root).length;
+  results.push({target:id,name:n.name||id,kind:n.kind||'unknown',additionalPoints:c[0],totalPoints:basePoints+c[0],withinBudget:basePoints+c[0]<=budget,unconfirmedEdges:c[1],path,edges});
+ }
+ results.sort((a,b)=>a.additionalPoints-b.additionalPoints||a.unconfirmedEdges-b.unconfirmedEdges||a.target.localeCompare(b.target));
+ return {schema:'chayula-path-search-v1',mode,root,budget,connectedAllocated:[...connected],disconnectedAllocated:disconnected,results:results.slice(0,maxResults),totalTargets:targets.size,reachableTargets:results.length,warning:'Routes are conditional on the selected graph evidence; projected connections and node stats are not official.'};
+}
+function mapAllocation(g,ids,rootId){
+ const byOld=new Map();for(const n of g.nodes){if(!n.oldId)continue;if(!byOld.has(n.oldId))byOld.set(n.oldId,[]);byOld.get(n.oldId).push(n)}
+ const allocation=[],unmapped=[];
+ for(const id of ids){const candidates=byOld.get('O'+id)||[];const n=candidates[0];if(candidates.length!==1||replacement.has(n.change)||n.kind==='decorative'){unmapped.push(String(id));continue}allocation.push(n.id)}
+ const candidates=byOld.get('O'+rootId)||[];
+ const root=candidates.length===1&&!replacement.has(candidates[0].change)&&candidates[0].kind!=='decorative'?candidates[0].id:null;
+ return {allocation,unmapped,root};
+}
+return {makeGraph,search,mapAllocation};
+});
+
 /* V11.0: read-only Atlas integration. Does not change the simulation or allocation. */
 (()=>{'use strict';
 const BASE='poe2-05-10preview-20261130-1137';
@@ -3014,10 +3089,11 @@ function audit(g,allocation,root,oldNodes,oldEdges){
  return {schema:'chayula-atlas-audit-v11',baseline:g.baseline,points:nodes.length,root:String(root),nodeCounts:count(nodes),edgeCounts:count(edges),nodes,edges,warning:'Audit du build historique. Les identités visuelles et les projections ne valident pas les valeurs ni la topologie 1.0. Aucun changement appliqué au moteur.'};
 }
 function table(parent,headers,rows){const t=E('table'),h=E('tr');headers.forEach(x=>h.append(E('th',x)));t.append(h);for(const row of rows){const tr=E('tr');row.forEach(x=>tr.append(E('td',x??'—')));t.append(tr)}parent.append(t)}
-function render(){if(!graph)return;const ref=$('atlas11scope').value==='reference';report=audit(graph,ref?window.CHAYULA_V92_REFERENCE:[...S],D.start,N,D.edges);report.selection=ref?'V9.2 référence':'Allocation active';const out=$('atlas11out');out.replaceChildren();const intro=E('p',report.selection+' · '+report.points+' points (hors racine)');out.append(intro);const cards=E('div');cards.className='a11cards';for(const [title,counts] of [['Passifs',report.nodeCounts],['Connexions historiques du build',report.edgeCounts]]){const box=E('section');box.append(E('h3',title));for(const [k,v] of Object.entries(counts))box.append(E('p',v+' · '+k));cards.append(box)}out.append(cards);const f=$('atlas11filter').value;out.append(E('h3','Passifs'));table(out,['Skill hash 0.5','Passif','Repère Atlas','Identité','Valeurs','Source'],report.nodes.filter(n=>f==='all'||n.status!=='identité visuelle'||n.stats!=='tooltip rapporté').map(n=>[n.id,n.name,n.atlasId,n.status,n.stats,n.source]));out.append(E('h3','Connexions'));table(out,['Départ 0.5','Arrivée 0.5','Repère A','Repère B','État'],report.edges.filter(e=>f==='all'||e.status!=='liaison confirmée').map(e=>[e.a,e.b,e.atlasA,e.atlasB,e.status]));$('atlas11export').disabled=false;}
+function render(){if(!graph)return;$('path11').hidden=false;$('path11out').replaceChildren();$('path11status').textContent='';const ref=$('atlas11scope').value==='reference';report=audit(graph,ref?window.CHAYULA_V92_REFERENCE:[...S],D.start,N,D.edges);report.selection=ref?'V9.2 référence':'Allocation active';const out=$('atlas11out');out.replaceChildren();const intro=E('p',report.selection+' · '+report.points+' points (hors racine)');out.append(intro);const mappedRoot=window.ChayulaPaths.mapAllocation(graph,[],D.start).root;if(mappedRoot&&!$('path11root').value)$('path11root').value=mappedRoot;const cards=E('div');cards.className='a11cards';for(const [title,counts] of [['Passifs',report.nodeCounts],['Connexions historiques du build',report.edgeCounts]]){const box=E('section');box.append(E('h3',title));for(const [k,v] of Object.entries(counts))box.append(E('p',v+' · '+k));cards.append(box)}out.append(cards);const f=$('atlas11filter').value;out.append(E('h3','Passifs'));table(out,['Skill hash 0.5','Passif','Repère Atlas','Identité','Valeurs','Source'],report.nodes.filter(n=>f==='all'||n.status!=='identité visuelle'||n.stats!=='tooltip rapporté').map(n=>[n.id,n.name,n.atlasId,n.status,n.stats,n.source]));out.append(E('h3','Connexions'));table(out,['Départ 0.5','Arrivée 0.5','Repère A','Repère B','État'],report.edges.filter(e=>f==='all'||e.status!=='liaison confirmée').map(e=>[e.a,e.b,e.atlasA,e.atlasB,e.status]));$('atlas11export').disabled=false;}
 $('atlas11open').onclick=()=>{$('atlas11').hidden=false;render()};$('atlas11close').onclick=()=>{$('atlas11').hidden=true};$('atlas11scope').onchange=render;$('atlas11filter').onchange=render;$('atlas11refresh').onclick=render;
-$('atlas11file').onchange=async()=>{const file=$('atlas11file').files[0];if(!file)return;try{if(file.size>32*1024*1024)throw Error('Fichier trop volumineux (32 Mio maximum).');graph=validate(JSON.parse(await file.text()));$('atlas11status').textContent='Importé : '+file.name+' · '+graph.nodes.length+' repères. Aucun changement au moteur.';render()}catch(e){graph=null;report=null;$('atlas11out').replaceChildren();$('atlas11export').disabled=true;$('atlas11status').textContent='Import refusé : '+e.message}finally{$('atlas11file').value=''}};
+$('atlas11file').onchange=async()=>{const file=$('atlas11file').files[0];if(!file)return;try{if(file.size>32*1024*1024)throw Error('Fichier trop volumineux (32 Mio maximum).');graph=validate(JSON.parse(await file.text()));$('atlas11status').textContent='Importé : '+file.name+' · '+graph.nodes.length+' repères. Aucun changement au moteur.';render()}catch(e){graph=null;report=null;$('path11').hidden=true;$('path11out').replaceChildren();$('atlas11out').replaceChildren();$('atlas11export').disabled=true;$('atlas11status').textContent='Import refusé : '+e.message}finally{$('atlas11file').value=''}};
 $('atlas11export').onclick=()=>{if(!report)return;const u=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=E('a');a.href=u;a.download='Chayula_Atlas_audit_V11.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)};
+$('path11run').onclick=()=>{const out=$('path11out');out.replaceChildren();try{if(!graph)throw Error('Importe un graphe.');const root=$('path11root').value.trim(),target=$('path11target').value.trim();const ids=$('atlas11scope').value==='reference'?window.CHAYULA_V92_REFERENCE:[...S];const mapped=window.ChayulaPaths.mapAllocation(graph,ids.filter(id=>String(id)!==String(D.start)),D.start);if(target&&!graph.nodes.some(n=>n.id===target))throw Error('Cible inconnue.');const r=window.ChayulaPaths.search(graph,{root,allocated:mapped.allocation,basePoints:ids.filter(id=>String(id)!==String(D.start)).length,budget:Number($('path11budget').value),mode:$('path11mode').value,targets:target?[target]:undefined});$('path11status').textContent=r.reachableTargets+' cibles accessibles · '+r.disconnectedAllocated.length+' repères du build hors composante de départ · '+mapped.unmapped.length+' passifs non mappés ou remplacés. Les coûts sont des bornes conditionnelles, pas une preuve de faisabilité du build complet.';table(out,['Cible','Points en plus','Total estimé','Dans budget','Liens non confirmés','Parcours'],r.results.map(x=>[x.name+' · '+x.target,x.additionalPoints,x.totalPoints,x.withinBudget?'Oui':'Non',x.unconfirmedEdges,x.path.join(' → ')]));if(!r.results.length)out.append(E('p','Aucun nouveau chemin trouvé pour cette politique et ce budget.'));}catch(e){$('path11status').textContent=e.message}};
 window.ChayulaAtlas11={validate,audit};document.title='Chayula Character Planner V11.0';const k=document.querySelector('aside .ui-kicker');if(k)k.textContent='Planner V11.0 / Atlas';
 const nav=E('button','Atlas communautaire · audit V11');nav.id='atlas11nav';nav.onclick=$('atlas11open').onclick;document.querySelector('.ui-nav')?.prepend(nav);
 })();
